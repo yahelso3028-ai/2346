@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>הזמנה לערב מגשים סביב העולם! 🌍✈️</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&family=Secular+One&family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        @keyframes gradientBg {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-14px) rotate(8deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 15px rgba(255, 117, 140, 0.4); }
+            100% { box-shadow: 0 0 35px rgba(255, 117, 140, 0.85), 0 0 50px rgba(255, 182, 193, 0.7); }
+        }
+
+        @keyframes spinAround {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes planeFly {
+            0% { transform: translateX(-100px) translateY(0) rotate(12deg); opacity: 0; }
+            50% { opacity: 0.8; }
+            100% { transform: translateX(650px) translateY(-220px) rotate(12deg); opacity: 0; }
+        }
+
+        body {
+            font-family: 'Rubik', sans-serif;
+            background: linear-gradient(-45deg, #ff9a9e, #fecfef, #a1c4fd, #c2e9fb);
+            background-size: 400% 400%;
+            animation: gradientBg 12s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px 15px;
+            color: #333;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .bg-plane {
+            position: absolute;
+            top: 18%;
+            left: 0;
+            font-size: 3.2rem;
+            animation: planeFly 11s linear infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .floating-bg-icon {
+            position: absolute;
+            font-size: 2.8rem;
+            opacity: 0.22;
+            user-select: none;
+            pointer-events: none;
+            animation: float 6s ease-in-out infinite;
+            z-index: 1;
+        }
+
+        .icon-1 { top: 6%; left: 6%; animation-delay: 0s; }
+        .icon-2 { top: 12%; right: 8%; animation-delay: 1.5s; }
+        .icon-3 { bottom: 10%; left: 10%; animation-delay: 3s; }
+        .icon-4 { bottom: 6%; right: 6%; animation-delay: 4.5s; }
+
+        .card {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-radius: 36px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(255, 255, 255, 0.7);
+            max-width: 500px;
+            width: 100%;
+            padding: 42px 28px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+        }
+
+        .badge-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: linear-gradient(135deg, #ff758c, #ff7eb3);
+            color: white;
+            padding: 7px 20px;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(255, 117, 140, 0.4);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .passport-stamp {
+            border: 2px dashed #ff4757;
+            color: #ff4757;
+            padding: 4px 14px;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 0.8rem;
+            transform: rotate(-6deg);
+            display: inline-block;
+            background: rgba(255, 71, 87, 0.05);
+        }
+
+        h1 {
+            font-family: 'Secular One', sans-serif;
+            background: linear-gradient(45deg, #d6336c, #ff4757, #6c5ce7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 2.4rem;
+            margin-bottom: 8px;
+            line-height: 1.25;
+        }
+
+        .subtitle {
+            font-size: 1.15rem;
+            color: #574b90;
+            font-weight: 600;
+            margin-bottom: 22px;
+        }
+
+        /* Countdown timer box */
+        .countdown-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #6c5ce7;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .countdown-box {
+            background: rgba(108, 92, 231, 0.08);
+            border-radius: 22px;
+            padding: 14px 10px;
+            margin: 10px 0 25px 0;
+            display: flex;
+            justify-content: space-around;
+            border: 1px solid rgba(108, 92, 231, 0.25);
+        }
+
+        .time-unit {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .time-num {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #6c5ce7;
+        }
+
+        .time-label {
+            font-size: 0.75rem;
+            color: #777;
+            font-weight: 600;
+        }
+
+        .details-container {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin: 20px 0;
+            text-align: right;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            background: #ffffff;
+            padding: 16px 20px;
+            border-radius: 20px;
+            border-right: 5px solid #ff758c;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+        }
+
+        .detail-item:hover {
+            transform: scale(1.03) translateX(-6px);
+            border-right-color: #6c5ce7;
+            box-shadow: 0 8px 20px rgba(108, 92, 231, 0.15);
+        }
+
+        .detail-icon {
+            font-size: 1.8rem;
+            margin-left: 15px;
+            background: #ffeef2;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 16px;
+            flex-shrink: 0;
+        }
+
+        .detail-text h3 {
+            font-size: 0.85rem;
+            color: #888;
+            margin-bottom: 2px;
+            font-weight: 600;
+        }
+
+        .detail-text p {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #2d3436;
+        }
+
+        /* Concept Theme Box */
+        .theme-box {
+            background: linear-gradient(135deg, #fff0f5 0%, #ffd6e0 100%);
+            border-radius: 24px;
+            padding: 22px;
+            margin: 22px 0 15px 0;
+            border: 2px dashed #ff758c;
+            position: relative;
+            box-shadow: 0 8px 20px rgba(255, 117, 140, 0.12);
+        }
+
+        .theme-box h2 {
+            font-size: 1.25rem;
+            color: #d6336c;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .theme-box p {
+            font-size: 0.98rem;
+            color: #4a4a4a;
+            line-height: 1.6;
+        }
+
+        /* Taken Countries Box */
+        .taken-countries-box {
+            background: rgba(255, 255, 255, 0.85);
+            border: 1.5px solid #ffb6c1;
+            border-radius: 20px;
+            padding: 16px 14px;
+            margin: 15px 0 22px 0;
+            box-shadow: 0 4px 15px rgba(255, 117, 140, 0.08);
+        }
+
+        .taken-title {
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: #d6336c;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .taken-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+        }
+
+        .taken-tag {
+            background: #fff0f3;
+            border: 1.5px solid #ff4757;
+            color: #d6336c;
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 2px 8px rgba(255, 71, 87, 0.1);
+        }
+
+        .taken-tag .lock-icon {
+            font-size: 0.75rem;
+        }
+
+        /* Flight Guidelines Mini Card */
+        .rules-card {
+            background: #f8f9fe;
+            border-radius: 18px;
+            padding: 14px 16px;
+            margin-bottom: 20px;
+            text-align: right;
+            border-right: 4px solid #6c5ce7;
+        }
+
+        .rules-card h4 {
+            font-size: 0.9rem;
+            color: #6c5ce7;
+            margin-bottom: 6px;
+            font-weight: 700;
+        }
+
+        .rules-card ul {
+            list-style: none;
+            font-size: 0.88rem;
+            color: #555;
+            line-height: 1.5;
+        }
+
+        .rules-card li {
+            position: relative;
+            padding-right: 18px;
+            margin-bottom: 4px;
+        }
+
+        .rules-card li::before {
+            content: "✦";
+            position: absolute;
+            right: 0;
+            color: #ff758c;
+            font-size: 0.8rem;
+        }
+
+        /* Interactive Action Button */
+        .rsvp-btn {
+            background: linear-gradient(45deg, #ff4757, #ff758c);
+            color: white;
+            border: none;
+            padding: 16px 32px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 5px;
+            box-shadow: 0 8px 25px rgba(255, 71, 87, 0.4);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-family: 'Rubik', sans-serif;
+            animation: pulseGlow 2s infinite alternate;
+        }
+
+        .rsvp-btn:hover {
+            transform: scale(1.04);
+            background: linear-gradient(45deg, #ff2e44, #ff5e78);
+        }
+
+        .rsvp-btn:active {
+            transform: scale(0.98);
+        }
+
+        .energy-note {
+            margin-top: 22px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #ff4757;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        /* Creator Signature Box */
+        .creator-container {
+            margin-top: 35px;
+            padding-top: 20px;
+            border-top: 2px dashed rgba(255, 182, 193, 0.6);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .creator-title {
+            font-size: 0.8rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .creator-badge {
+            background: linear-gradient(135deg, #ffffff 0%, #fff0f5 100%);
+            border: 2px solid #ff758c;
+            padding: 8px 22px;
+            border-radius: 50px;
+            box-shadow: 0 6px 18px rgba(255, 117, 140, 0.2);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .creator-badge:hover {
+            transform: rotate(-2deg) scale(1.08);
+            box-shadow: 0 10px 25px rgba(255, 117, 140, 0.35);
+            background: #ffffff;
+        }
+
+        .creator-avatar {
+            width: 28px;
+            height: 28px;
+            background: linear-gradient(45deg, #ff758c, #6c5ce7);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        .creator-name {
+            font-family: 'Secular One', sans-serif;
+            font-size: 1.05rem;
+            color: #d6336c;
+            letter-spacing: 0.5px;
+        }
+
+        .sparkle-icon {
+            font-size: 1.1rem;
+            animation: spinAround 4s linear infinite;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Flying Animated Plane -->
+    <div class="bg-plane">✈️</div>
+
+    <!-- Floating Background Emojis -->
+    <div class="floating-bg-icon icon-1">✈️</div>
+    <div class="floating-bg-icon icon-2">🍱</div>
+    <div class="floating-bg-icon icon-3">🍕</div>
+    <div class="floating-bg-icon icon-4">🌮</div>
+
+    <div class="card">
+        <!-- Badges Header -->
+        <div class="badge-container">
+            <span class="badge">YOU'RE INVITED ✈️</span>
+            <span class="passport-stamp">PASSPORT APPROVED</span>
+        </div>
+
+        <h1>ערב מגשים סביב העולם! 🌍</h1>
+        <p class="subtitle">הכינו את הדרכונים והתיאבון – יוצאים למסע!</p>
+
+        <!-- Dynamic Countdown -->
+        <div class="countdown-title">⏳ סופרים את הדקות להמראה:</div>
+        <div class="countdown-box" id="countdown">
+            <div class="time-unit">
+                <span class="time-num" id="days">00</span>
+                <span class="time-label">ימים</span>
+            </div>
+            <div class="time-unit">
+                <span class="time-num" id="hours">00</span>
+                <span class="time-label">שעות</span>
+            </div>
+            <div class="time-unit">
+                <span class="time-num" id="minutes">00</span>
+                <span class="time-label">דקות</span>
+            </div>
+            <div class="time-unit">
+                <span class="time-num" id="seconds">00</span>
+                <span class="time-label">שניות</span>
+            </div>
+        </div>
+
+        <!-- Main Details -->
+        <div class="details-container">
+            <div class="detail-item" onclick="triggerConfetti()">
+                <div class="detail-icon">📅</div>
+                <div class="detail-text">
+                    <h3>מתי חוגגים?</h3>
+                    <p>יום ראשון, 4 באוגוסט (4.8)</p>
+                </div>
+            </div>
+
+            <div class="detail-item" onclick="triggerConfetti()">
+                <div class="detail-icon">⏰</div>
+                <div class="detail-text">
+                    <h3>שעת המראה</h3>
+                    <p>בשעה 18:30 בדיוק!</p>
+                </div>
+            </div>
+
+            <div class="detail-item" onclick="triggerConfetti()">
+                <div class="detail-icon">🏡</div>
+                <div class="detail-text">
+                    <h3>איפה נפגשים?</h3>
+                    <p>אצל טוהר האלופה</p>
+                </div>
+            </div>
+
+            <div class="detail-item" onclick="triggerConfetti()">
+                <div class="detail-icon">📍</div>
+                <div class="detail-text">
+                    <h3>כתובת מדויקת</h3>
+                    <p>חטיבת הנח״ל 16, קומה 1</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Concept Theme Box -->
+        <div class="theme-box">
+            <h2>🍱 קונספט הערב: מגשי מדינות!</h2>
+            <p>כל משתתף/ת מכין/ה מגש מטורף, מפנק ויצירתי בהשראת המדינה שנבחרה! מוכנים לטעום את העולם?</p>
+        </div>
+
+        <!-- Taken Countries Tag List -->
+        <div class="taken-countries-box">
+            <div class="taken-title">📌 מדינות שכבר תפוסות:</div>
+            <div class="taken-tags">
+                <span class="taken-tag">צרפת 🇫🇷 <span class="lock-icon">🔒</span></span>
+                <span class="taken-tag">איטליה 🇮🇹 <span class="lock-icon">🔒</span></span>
+                <span class="taken-tag">אוקראינה 🇺🇦 <span class="lock-icon">🔒</span></span>
+                <span class="taken-tag">יפן 🇯🇵 <span class="lock-icon">🔒</span></span>
+            </div>
+        </div>
+
+        <!-- Flight Guidelines Box -->
+        <div class="rules-card">
+            <h4>📋 הנחיות נוסעים חשובות:</h4>
+            <ul>
+                <li>בחרו מדינה פנויה ועדכנו את הקבוצה!</li>
+                <li>המגש יכול לכלול מאכלים, קינוחים או חטיפים.</li>
+                <li>מציגים ומצטלמים עם המגש לפני שפותחים שולחן!</li>
+            </ul>
+        </div>
+
+        <!-- Interactive Action Button -->
+        <button class="rsvp-btn" onclick="celebrateRSVP()">
+            <span>איזה כיף! אני מגיע/ה 🎉</span>
+        </button>
+
+        <div class="energy-note">
+            <span>⚡</span>
+            <span>חובה להגיע עם 100% אנרגיה טובה ומורל בשמיים!</span>
+            <span>⚡</span>
+        </div>
+
+        <!-- Creator Credit -->
+        <div class="creator-container">
+            <span class="creator-title">DESIGNED & CREATED BY</span>
+            <div class="creator-badge" onclick="triggerCreatorMagic()">
+                <span class="creator-avatar">YS</span>
+                <span class="creator-name">יהל סולומון</span>
+                <span class="sparkle-icon">✨</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function triggerConfetti() {
+            confetti({
+                particleCount: 50,
+                spread: 60,
+                origin: { y: 0.7 }
+            });
+        }
+
+        function celebrateRSVP() {
+            var count = 220;
+            var defaults = { origin: { y: 0.7 } };
+
+            function fire(particleRatio, opts) {
+                confetti(Object.assign({}, defaults, opts, {
+                    particleCount: Math.floor(count * particleRatio)
+                }));
+            }
+
+            fire(0.25, { spread: 26, startVelocity: 55 });
+            fire(0.2, { spread: 60 });
+            fire(0.35, { spread: 100, decay: 0.91, scalar: 0.8 });
+            fire(0.1, { spread: 120, startVelocity: 25, decay: 0.92, scalar: 1.2 });
+            fire(0.1, { spread: 120, startVelocity: 45 });
+        }
+
+        function triggerCreatorMagic() {
+            confetti({
+                particleCount: 120,
+                spread: 110,
+                colors: ['#ff758c', '#ff7eb3', '#6c5ce7', '#ffd1dc', '#ff4757']
+            });
+        }
+
+        function updateCountdown() {
+            // יצירת תאריך היעד באופן מפורש: 4 באוגוסט 2026, 18:30:00
+            const targetDate = new Date(2026, 7, 4, 18, 30, 0).getTime();
+            const now = new Date().getTime();
+            const difference = targetDate - now;
+
+            if (difference > 0) {
+                const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+                document.getElementById('days').innerText = String(days).padStart(2, '0');
+                document.getElementById('hours').innerText = String(hours).padStart(2, '0');
+                document.getElementById('minutes').innerText = String(minutes).padStart(2, '0');
+                document.getElementById('seconds').innerText = String(seconds).padStart(2, '0');
+            } else {
+                document.getElementById('countdown').innerHTML = "<div style='color:#d6336c; font-weight:bold; font-size:1.2rem;'>🎉 האירוע מתרחש עכשיו! 🎉</div>";
+            }
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+    </script>
+</body>
+</html>
